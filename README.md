@@ -14,6 +14,23 @@ Part 2 extends the design with passive redundancy, checkpointing, a warm standby
 
 **Team Members:** @ybenchouaf, @janerassadina, @nradaev, @mrob772
 
+## Mini Project 2: Secure Session Management
+
+**Team:** ByteForce
+
+The new Private Notes application lives in `mp2/` in this repository. The current
+foundation includes setup, architecture, and draft security requirements;
+authentication and protected operations are tracked as separate implementation work.
+
+- [Mini Project 2 overview and setup](docs/mp2/README.md)
+- [Architecture diagram and shared interfaces](docs/mp2/design.md)
+- [Draft QAS and security requirements](docs/mp2/security-requirements.md)
+- [Part 2 audit plan](docs/mp2/audit-plan.md)
+- [Deliverables and submission checklist](docs/mp2/submission-checklist.md)
+
+The existing `part1` and `part2` issue labels refer to **Mini Project 1**. New work
+uses `mp2-part1` and `mp2-part2`. The sections below continue to document Mini Project 1.
+
 ## Project Parts
 
 - **Part 1: Failure Detection** — Existing root-level scripts and the instructions below. The completed baseline is preserved in [release v1.0](https://github.com/ybenchouaf/cs456gp1/releases/tag/v1.0).

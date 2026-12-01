@@ -1,0 +1,106 @@
+{
+  "repository": "ybenchouaf/cs456gp1",
+  "project_owner": "ybenchouaf",
+  "project_number": 1,
+  "issues": [
+    {
+      "number": 35,
+      "id": 6712592181,
+      "title": "Secure session architecture and repository setup",
+      "blocked_by": []
+    },
+    {
+      "number": 36,
+      "id": 6712692354,
+      "title": "Security scenarios and requirements baseline",
+      "blocked_by": [
+        35
+      ]
+    },
+    {
+      "number": 37,
+      "id": 6712692527,
+      "title": "SQLite storage and seeded test accounts",
+      "blocked_by": [
+        36
+      ]
+    },
+    {
+      "number": 38,
+      "id": 6712692802,
+      "title": "Authentication and server-side session lifecycle",
+      "blocked_by": [
+        36
+      ]
+    },
+    {
+      "number": 39,
+      "id": 6712693012,
+      "title": "Private notes and administrator authorization",
+      "blocked_by": [
+        36
+      ]
+    },
+    {
+      "number": 40,
+      "id": 6712693219,
+      "title": "Browser interface for secure note workflows",
+      "blocked_by": [
+        36
+      ]
+    },
+    {
+      "number": 41,
+      "id": 6712693437,
+      "title": "Cross-platform setup and security verification",
+      "blocked_by": [
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 42,
+      "id": 6712693634,
+      "title": "Specifications PDF and Part 1 submission",
+      "blocked_by": [
+        36,
+        41
+      ]
+    },
+    {
+      "number": 43,
+      "id": 6712693870,
+      "title": "Assigned audit target and reproducible environment",
+      "blocked_by": [
+        35
+      ]
+    },
+    {
+      "number": 44,
+      "id": 6712694025,
+      "title": "Audit requirement verification",
+      "blocked_by": [
+        43
+      ]
+    },
+    {
+      "number": 45,
+      "id": 6712694319,
+      "title": "Adversarial session and access-control tests",
+      "blocked_by": [
+        43
+      ]
+    },
+    {
+      "number": 46,
+      "id": 6712694487,
+      "title": "Audit report, recommendations and Part 2 submission",
+      "blocked_by": [
+        44,
+        45
+      ]
+    }
+  ]
+}
