@@ -100,4 +100,3 @@ The final PDF identifies both teams and all ByteForce members; includes the four
 The discussion title is **<target team name>, audited by ByteForce**. Its contents provide the audit PDF or an accessible link. The report submitter must also make the corresponding discussion post.
 
 See the [submission checklist](submission-checklist.md) for deadlines and the unresolved video requirement.
-

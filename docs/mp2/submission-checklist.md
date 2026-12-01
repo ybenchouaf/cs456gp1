@@ -107,4 +107,3 @@ Do not infer a presentation requirement or duration from the upload-format annou
 ## Individual Reflection
 
 Neither supplied Mini Project 2 brief requires an individual reflection.
-
