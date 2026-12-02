@@ -233,3 +233,7 @@ incidents.log
 
 # Part 2 generated runtime state
 /runtime/part2/
+
+# Mini Project 2 local environment and session database
+/.venv-mp2/
+/runtime/mp2/
