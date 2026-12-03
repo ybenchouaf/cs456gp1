@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import config, create_app
+from . import config, create_app, db
 
 
 def valid_port(value):
@@ -19,8 +19,21 @@ def main(argv=None):
     parser.add_argument("--port", type=valid_port, default=config.PORT)
     parser.add_argument("--database", type=Path, default=config.DATABASE_PATH)
     parser.add_argument("--check", action="store_true", help="Check scaffold without starting a server")
+    parser.add_argument("--init-db", action="store_true", help="Create and seed the database if needed, then exit")
+    parser.add_argument("--reset-db", action="store_true", help="Delete and re-create the configured MP2 database, then exit")
     args = parser.parse_args(argv)
     app = create_app({"DATABASE": str(args.database.resolve())})
+    
+    if args.init_db or args.reset_db:
+        with app.app_context():
+            if args.reset_db:
+                db.reset_db()
+            else:
+                db.init_db()
+                db.seed_demo_data()
+        print(f"Database ready: {app.config['DATABASE']}")
+        return 0
+    
     if args.check:
         with app.test_client() as client:
             response = client.get("/health")
@@ -32,6 +45,11 @@ def main(argv=None):
         return 0
 
     print("MP2 foundation only: security workflows are pending implementation.", flush=True)
+    
+    with app.app_context():
+        db.init_db()
+        db.seed_demo_data()
+
     app.run(host=config.HOST, port=args.port, debug=False, use_reloader=False)
     return 0
 

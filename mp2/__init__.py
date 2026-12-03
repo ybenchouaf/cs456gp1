@@ -2,6 +2,7 @@
 
 from flask import Flask, jsonify
 
+from . import db
 from .config import app_defaults
 
 
@@ -10,6 +11,7 @@ def create_app(test_config=None):
     app.config.from_mapping(app_defaults())
     if test_config is not None:
         app.config.update(test_config)
+    app.teardown_appcontext(db.close_db)
 
     @app.get("/health")
     def health():
