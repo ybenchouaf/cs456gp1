@@ -36,12 +36,12 @@ The browser receives an opaque session identifier. The server resolves the ident
 
 | QAS Component | Description |
 |---|---|
-| Source | An anonymous legitimate user or an attacker who knows a browser's pre-login session identifier. |
-| Stimulus | The browser submits valid or invalid login credentials while holding a pre-login session. |
+| Source | A legitimate unauthenticated user or an attacker who knows the user’s pre-login session identifier. |
+| Stimulus | The user submits login credentials, or the attacker attempts to reuse the pre-login session identifier after successful user authentication. |
 | Environment | The local application is running with the seeded standard-user and administrator accounts. The request has valid JSON and the pre-login session's CSRF token. |
 | Artifact | Authentication component, server-side session store, and response cookie. |
-| Response | The server verifies the password against its stored salted adaptive hash. Successful authentication replaces the prior session with a new authenticated session and applies the session-cookie policy. Invalid credentials establish no authenticated identity. |
-| Response Measure | Each seeded account can authenticate using its documented password; incorrect or unknown credentials receive HTTP 401. Successful login produces a different session identifier generated from 32 cryptographically random bytes, and the previous identifier cannot authorize a protected request. Every issued session cookie passes the R5 policy checks. |
+| Response | The server verifies the submitted credentials against the stored password hash. Upon successful authentication, the server invalidates the pre-login session identifier, creates a new authenticated session, and applies the session-cookie policy. Invalid credentials do not establish an authenticated identity. |
+| Response Measure | All seeded accounts authenticate successfully using their documented credentials. Invalid credentials receive HTTP 401. Each successful login generates a new session identifier using 32 cryptographically random bytes. Zero percent of invalidated pre-login session identifiers authorize protected requests. All issued session cookies comply with R5. |
 
 This scenario derives R1, R2, and R5.
 
@@ -49,11 +49,11 @@ This scenario derives R1, R2, and R5.
 
 | QAS Component | Description |
 |---|---|
-| Source | A user or attacker holding a copy of a formerly authenticated session cookie. |
-| Stimulus | The holder requests a protected operation after logout or at or after the session's absolute expiration deadline. |
-| Environment | The application previously issued the session. Logout has completed, or the test clock has reached the stored expiration deadline. The browser's cookie value is replayed independently of its normal cookie deletion behavior. |
+| Source | A user or attacker possessing a previously valid authenticated session identifier. |
+| Stimulus | The source attempts to reuse the session identifier to access a protected operation after logout or session expiration. |
+| Environment | The application is running under normal operating conditions, and the previously authenticated session has been revoked through logout or has reached its absolute expiration deadline. |
 | Artifact | Server-side session resolver and protected application endpoints. |
-| Response | The server denies authenticated authority to revoked or expired sessions. Repeated requests do not postpone expiration. |
+| Response | The server rejects revoked or expired session identifiers and denies access to protected operations. Requests made during an active session do not extend its expiration deadline. |
 | Response Measure | Replayed logged-out cookies and sessions with `now >= expires_at` receive HTTP 401 on protected requests. No private note is returned or changed. The stored deadline remains the original creation time plus 600 seconds, including after intervening valid requests. |
 
 This scenario derives R3 and R4.
@@ -62,12 +62,12 @@ This scenario derives R3 and R4.
 
 | QAS Component | Description |
 |---|---|
-| Source | An anonymous visitor, a standard user, or an external website inducing requests from an authenticated browser. |
-| Stimulus | The source requests another user's note, requests an administrator operation without administrator authority, or sends a state-changing request without the resolved session's valid CSRF token. |
-| Environment | The application contains two standard users with distinct private notes and one administrator. Tests of one control satisfy the other controls' prerequisites. |
-| Artifact | Session-linked authorization, note queries, administrator endpoint, and CSRF validation. |
-| Response | The server requires authentication, enforces note ownership and administrator role, and rejects forged mutations. A client-supplied user ID, role, or owner ID cannot grant authority. |
-| Response Measure | Anonymous protected access receives HTTP 401. With valid authentication and any required CSRF token, another user's note receives HTTP 404 and a standard user's administrator request receives HTTP 403. With a valid session and otherwise valid mutation request, an absent or mismatched CSRF token receives HTTP 403. These rejected requests disclose no protected data and produce no corresponding state changes. |
+| Source | An unauthenticated visitor, an authenticated user attempting unauthorized access, or an external website inducing requests from an authenticated browser. |
+| Stimulus | The source attempts to access protected resources without authentication, access another user’s note, perform an administrator operation without administrator authority, or submit a state-changing request without a valid CSRF token. |
+| Environment | The application is running under normal operating conditions with two standard users, their respective private notes, and an administrator account. |
+| Artifact | Server-side authentication, session-linked authorization, note queries, administrator endpoint, and CSRF validation component. |
+| Response | The server rejects unauthenticated access, enforces note ownership and administrator privileges, and rejects state-changing requests with missing or invalid CSRF tokens. Authorization decisions rely exclusively on trusted server-side identity and role information. |
+| Response Measure | All unauthenticated protected requests receive HTTP 401. All unauthorized requests targeting another user’s individual note receive HTTP 404. All authenticated standard-user requests targeting administrator operations receive HTTP 403. All otherwise valid state-changing requests with missing or invalid CSRF tokens receive HTTP 403. Zero percent of these rejected requests disclose protected data or perform the requested state change. |
 
 This scenario derives R6, R7, and R8.
 
@@ -75,15 +75,15 @@ This scenario derives R6, R7, and R8.
 
 ### R1: Credential Verification
 
-The server shall establish an authenticated identity only when the submitted password verifies against the stored salted adaptive password hash for the submitted username. Invalid or unknown credentials shall receive HTTP 401 without creating an authenticated session.
+The server shall establish an authenticated session only upon successful verification of the submitted credentials against the stored salted adaptive password hash associated with the submitted username.
 
 - **QAS:** QAS 1.
 - **Planned enforcement:** `mp2/auth.py` verifies credentials through `werkzeug.security.check_password_hash`; the seeded user records in SQLite contain hashes generated through `generate_password_hash(..., method="scrypt")`, never plaintext passwords. User identity and role come from the matching server record.
-- **Verification V1:** Authenticate each seeded account; reject incorrect passwords and unknown usernames with the same generic error shape; inspect stored credentials to verify salted hashes; confirm rejected credentials create no authenticated server record.
+- **Verification V1:** Authenticate each seeded account; verify that incorrect passwords and unknown usernames receive HTTP 401 with the same generic error shape; inspect stored credentials to verify salted hashes; confirm rejected credentials create no authenticated server record.
 
 ### R2: Session Identifier Rotation
 
-On each successful login, the server shall atomically replace the current browser session with an authenticated session whose identifier is freshly generated from `SESSION_TOKEN_BYTES = 32` cryptographically random bytes, invalidating the previous server-side session record before returning success.
+Upon successful authentication, the server shall atomically replace the existing session with a new authenticated session identified by a token generated from 32 cryptographically random bytes.
 
 - **QAS:** QAS 1.
 - **Planned enforcement:** `mp2/sessions.py` generates the identifier with `secrets.token_urlsafe(32)` and uses one SQLite transaction for retirement of the previous record and creation of the replacement. Store the identifier's SHA-256 digest for lookup. The raw identifier is delivered only in the session cookie. Rotate the session-bound CSRF token at the same authentication boundary.
@@ -91,7 +91,7 @@ On each successful login, the server shall atomically replace the current browse
 
 ### R3: Absolute Session Expiration
 
-The server shall reject an authenticated session when `now >= created_at + SESSION_TTL_SECONDS`, where `SESSION_TTL_SECONDS = 600`; requests made during the session shall not extend that deadline.
+The server shall reject all authenticated session identifiers at or after 600 seconds from their creation, regardless of intervening requests.
 
 - **QAS:** QAS 2.
 - **Planned enforcement:** `mp2/sessions.py` stores an absolute `expires_at` timestamp at creation and checks it during every authenticated request. Browser cookie expiration is additional client behavior, not the enforcement mechanism.
@@ -115,26 +115,26 @@ Every issued `mp2_session` cookie in the local demonstration shall be host-only,
 
 ### R6: Private Note Ownership
 
-The server shall permit note listing, reading, updating, and deletion only for records whose `owner_id` equals the authenticated user's server-resolved ID. A request for an inaccessible individual note shall receive HTTP 404.
+The server shall permit note creation, listing, reading, updating, and deletion only for records whose `owner_id` equals the authenticated user's server-resolved ID.
 
 - **QAS:** QAS 3.
 - **Planned enforcement:** `mp2/notes.py` and `mp2/authorization.py` constrain note queries and mutations by both record ID, when applicable, and current user ID. New-note ownership is assigned from the resolved session. Changing an owner ID or identity in request data cannot transfer authority. This rule also applies to administrator sessions using the standard note endpoints.
-- **Verification V6:** Seed distinct notes for `user1` and `user2`. Each user can access their own notes; lists exclude the other user's notes. Cross-user read, update, and delete requests with otherwise valid prerequisites receive HTTP 404 and leave the record unchanged. Attempts to supply another owner ID do not create a note owned by that user.
+- **Verification V6:** Seed distinct notes for `user1` and `user2`. Each user can access their own notes; lists exclude the other user's notes. Cross-user read, update, and delete requests with otherwise valid prerequisites receive HTTP 404 and leave the record unchanged. Attempts to supply another owner ID do not create a note owned by that user. Verify that unauthenticated note operations receive HTTP 401 and that administrator sessions cannot access notes belonging to other users.
 
 ### R7: Administrator Authorization
 
-The server shall permit `GET /api/admin/users` only when the request's valid server-side session resolves to a user whose stored role is `admin`. An authenticated standard user shall receive HTTP 403; an anonymous or invalid session shall receive HTTP 401.
+The server shall permit access to GET /api/admin/users only when a valid server-side session resolves to a user whose stored role is admin.
 
 - **QAS:** QAS 3.
 - **Planned enforcement:** `mp2/authorization.py` and administrator routes in `mp2/admin.py` check the trusted user record. A hidden UI control or client-provided role value is not authorization. The administrator response contains only documented account metadata, excluding password hashes and session secrets.
-- **Verification V7:** Exercise the route as anonymous, `user1`, `user2`, and `admin`. Verify the specified status codes and that changing client-supplied role or user values cannot turn a standard session into an administrator session.
+- **Verification V7:** Exercise the route as anonymous, `user1`, `user2`, and `admin`. Verify HTTP 401 for unauthenticated access, HTTP 403 for standard users, and HTTP 200 for the administrator. Confirm that changing client-supplied role or user values cannot turn a standard session into an administrator session.
 
 ### R8: CSRF Validation for State Changes
 
-The server shall reject every state-changing application request whose `X-CSRF-Token` header is absent or does not match the resolved server-side session's CSRF token, returning HTTP 403 without performing the requested state change.
+The server shall reject every state-changing application request with an otherwise valid session if its `X-CSRF-Token` header is absent or does not match the session’s server-side CSRF token, returning HTTP 403 without performing the requested state change.
 
 - **QAS:** QAS 3.
-- **Planned enforcement:** `mp2/sessions.py` and request validation in `mp2/authorization.py` compare the supplied token against the session's token using a constant-time comparison. `GET /api/session` establishes an anonymous session and exposes its separate CSRF token to the same-origin client so login can also be protected. This requirement applies to login, logout, and note creation/update/deletion. State-changing operations are not exposed as GET routes.
+- **Planned enforcement:** `mp2/sessions.py` and request validation in `mp2/authorization.py` compare the supplied token against the session's token using a constant-time comparison. `GET /api/session` establishes an anonymous session and exposes its separate CSRF token to the same-origin client so login can also be protected. This requirement applies to login, logout, and note creation/update/deletion. State-changing operations involving authentication or private notes are not exposed as GET routes.
 - **Verification V8:** With otherwise valid session, credentials, JSON, resource ownership, and route prerequisites, omit the header, use an incorrect value, or use another session's CSRF token for each mutation type. Receive HTTP 403 and verify unchanged state. Then verify the matching token permits the intended operation. SameSite cookie behavior alone does not satisfy this test.
 
 ## Traceability and Verification Status
