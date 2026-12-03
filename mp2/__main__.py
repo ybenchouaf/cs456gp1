@@ -44,7 +44,7 @@ def main(argv=None):
             print(json.dumps(response.get_json(), sort_keys=True))
         return 0
 
-    print("MP2 foundation only: security workflows are pending implementation.", flush=True)
+    print("MP2 authentication and session API starting.", flush=True)
     
     with app.app_context():
         db.init_db()

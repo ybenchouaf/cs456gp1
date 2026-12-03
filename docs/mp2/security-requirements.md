@@ -6,7 +6,7 @@ This is the initial security specification for the Private Notes application. It
 
 [Issue #36](https://github.com/ybenchouaf/cs456gp1/issues/36) tracks review of this security baseline. [Issue #35](https://github.com/ybenchouaf/cs456gp1/issues/35) supplies the repository and architecture foundation; its landing page and health endpoint do not implement this specification.
 
-All authentication, session, authorization, CSRF, database, and seeded-account behavior described here is **planned pending implementation and verification**. A running foundation or health endpoint does not demonstrate compliance with these requirements. Verification IDs below describe acceptance tests to be added; they are not test results.
+SQLite storage and seeded accounts are in place. #38 implements R1–R5 and the login and logout portions of R8, with focused checks in `tests/mp2/test_auth.py`. Note ownership, administrator authorization, and note mutation CSRF checks remain tracked in #39. The verification IDs below describe acceptance criteria; full application verification remains in #41.
 
 See the [architecture and shared interfaces](design.md) and [setup and project status](README.md). The final specifications PDF must reflect the implemented behavior and its actual verification evidence.
 
@@ -78,7 +78,7 @@ This scenario derives R6, R7, and R8.
 The server shall establish an authenticated session only upon successful verification of the submitted credentials against the stored salted adaptive password hash associated with the submitted username.
 
 - **QAS:** QAS 1.
-- **Planned enforcement:** `mp2/auth.py` verifies credentials through `werkzeug.security.check_password_hash`; the seeded user records in SQLite contain hashes generated through `generate_password_hash(..., method="scrypt")`, never plaintext passwords. User identity and role come from the matching server record.
+- **Enforcement:** `mp2/auth.py` verifies credentials through `werkzeug.security.check_password_hash`; the seeded user records in SQLite contain hashes generated through `generate_password_hash(..., method="scrypt")`, never plaintext passwords. User identity and role come from the matching server record.
 - **Verification V1:** Authenticate each seeded account; verify that incorrect passwords and unknown usernames receive HTTP 401 with the same generic error shape; inspect stored credentials to verify salted hashes; confirm rejected credentials create no authenticated server record.
 
 ### R2: Session Identifier Rotation
@@ -86,15 +86,15 @@ The server shall establish an authenticated session only upon successful verific
 Upon successful authentication, the server shall atomically replace the existing session with a new authenticated session identified by a token generated from 32 cryptographically random bytes.
 
 - **QAS:** QAS 1.
-- **Planned enforcement:** `mp2/sessions.py` generates the identifier with `secrets.token_urlsafe(32)` and uses one SQLite transaction for retirement of the previous record and creation of the replacement. Store the identifier's SHA-256 digest for lookup. The raw identifier is delivered only in the session cookie. Rotate the session-bound CSRF token at the same authentication boundary.
-- **Verification V2:** Obtain a pre-login cookie through `GET /api/session`, log in with its CSRF token, and compare the old and new cookies. RVerify that the previous session identifier no longer resolves to a valid server-side session. Replay the previous cookie against a protected endpoint and receive HTTP 401. Inspect the random-generation call and transaction boundaries; observing distinct example values alone does not prove entropy.
+- **Enforcement:** `mp2/sessions.py` generates the identifier from 32 random bytes with `secrets.token_urlsafe` and uses one SQLite transaction to retire the previous record and create its replacement. SQLite stores the identifier's SHA-256 digest. The raw identifier is delivered only in the session cookie. The session's CSRF token rotates in the same transaction.
+- **Verification V2:** Obtain a pre-login cookie through `GET /api/session`, log in with its CSRF token, and compare the old and new cookies. Verify that the previous session identifier no longer resolves to a valid server-side session. Replay the previous cookie against a protected endpoint and receive HTTP 401. Inspect the random-generation call and transaction boundaries; observing distinct example values alone does not prove entropy.
 
 ### R3: Absolute Session Expiration
 
 The server shall reject all authenticated session identifiers at or after 600 seconds from their creation, regardless of intervening requests.
 
 - **QAS:** QAS 2.
-- **Planned enforcement:** `mp2/sessions.py` stores an absolute `expires_at` timestamp at creation and checks it during every authenticated request. Browser cookie expiration is additional client behavior, not the enforcement mechanism.
+- **Enforcement:** `mp2/sessions.py` stores an absolute `expires_at` timestamp at creation and checks it whenever a session is resolved. Browser cookie expiration is additional client behavior, not the enforcement mechanism.
 - **Verification V3:** Verify access immediately before the stored deadline and HTTP 401 at the exact deadline and afterward. Make intervening requests and confirm `expires_at` is unchanged. Use a controlled clock or isolated test data rather than waiting ten minutes.
 
 ### R4: Server-Side Logout Revocation
@@ -102,7 +102,7 @@ The server shall reject all authenticated session identifiers at or after 600 se
 After successful logout, the server shall no longer accept the logged-out session identifier as authorization for any protected operation.
 
 - **QAS:** QAS 2.
-- **Planned enforcement:** `mp2/auth.py` and `mp2/sessions.py` remove the active server-side session record before the logout success response and clear the browser cookie. Logout requires the session's CSRF token under R8.
+- **Enforcement:** `mp2/auth.py` and `mp2/sessions.py` remove the active server-side session record before the logout success response and clear the browser cookie. Logout requires the session's CSRF token under R8.
 - **Verification V4:** Copy a valid authenticated cookie, complete logout with valid CSRF, then replay the copied cookie against protected read and mutation endpoints. Both receive HTTP 401; no private note is returned or changed. Confirm a freshly authenticated session still works independently.
 
 ### R5: Session Cookie Policy
@@ -110,7 +110,7 @@ After successful logout, the server shall no longer accept the logged-out sessio
 Every issued `mp2_session` cookie in the local demonstration shall be host-only, use `Path=/`, and carry `HttpOnly` and `SameSite=Lax`. The `Secure` flag shall be enabled whenever the application is served over HTTPS; it is disabled only for the documented loopback HTTP demonstration profile.
 
 - **QAS:** QAS 1.
-- **Planned enforcement:** `mp2/sessions.py` explicitly supplies cookie attributes through `response.set_cookie(...)`, omitting `Domain`. Configuration uses `COOKIE_SECURE = False` for `http://127.0.0.1:8000`. A future HTTPS deployment must use `COOKIE_SECURE = True` and actual TLS; toggling a cookie flag does not provide TLS.
+- **Enforcement:** `mp2/sessions.py` explicitly supplies cookie attributes through `response.set_cookie(...)`, omitting `Domain`. Configuration uses `COOKIE_SECURE = False` for `http://127.0.0.1:8000`. The application adds `Secure` when the request uses HTTPS or `COOKIE_SECURE` is enabled. A future deployment must use actual TLS.
 - **Verification V5:** Inspect `Set-Cookie` for the anonymous and authenticated session flows: cookie name, `HttpOnly`, `SameSite=Lax`, `Path=/`, and absent `Domain`. Check that the configured HTTPS cookie policy adds `Secure`. Verify cookie clearing uses the same name and path. Do not treat a Secure-cookie flag check as proof of encrypted transport.
 
 ### R6: Private Note Ownership
@@ -134,21 +134,21 @@ The server shall permit access to GET /api/admin/users only when a valid server-
 The server shall reject every state-changing application request with an otherwise valid session if its `X-CSRF-Token` header is absent or does not match the session’s server-side CSRF token, returning HTTP 403 without performing the requested state change.
 
 - **QAS:** QAS 3.
-- **Planned enforcement:** `mp2/sessions.py` and request validation in `mp2/authorization.py` compare the supplied token against the session's token using a constant-time comparison. `GET /api/session` establishes an anonymous session and exposes its separate CSRF token to the same-origin client so login can also be protected. This requirement applies to login, logout, and note creation/update/deletion. State-changing operations involving authentication or private notes are not exposed as GET routes.
+- **Enforcement:** `mp2/sessions.py` compares the supplied token against the session's token using a constant-time comparison. `GET /api/session` establishes an anonymous session and exposes its separate CSRF token to the same-origin client. Login and logout enforce this check now; #39 will use the same check for note creation, updates, and deletion.
 - **Verification V8:** With otherwise valid session, credentials, JSON, resource ownership, and route prerequisites, omit the header, use an incorrect value, or use another session's CSRF token for each mutation type. Receive HTTP 403 and verify unchanged state. Then verify the matching token permits the intended operation. SameSite cookie behavior alone does not satisfy this test.
 
 ## Traceability and Verification Status
 
 | Requirement | QAS | Planned Component | Planned Acceptance Test | Status |
 |---|---|---|---|---|
-| R1 | QAS 1 | Authentication and seeded credential storage | V1 | Pending implementation and verification |
-| R2 | QAS 1 | Session creation and rotation transaction | V2 | Pending implementation and verification |
-| R3 | QAS 2 | Session resolver and stored deadline | V3 | Pending implementation and verification |
-| R4 | QAS 2 | Logout and session revocation | V4 | Pending implementation and verification |
-| R5 | QAS 1 | Explicit response-cookie policy | V5 | Pending implementation and verification |
+| R1 | QAS 1 | Authentication and seeded credential storage | V1 | Implemented; full verification in #41 |
+| R2 | QAS 1 | Session creation and rotation transaction | V2 | Implemented; full verification in #41 |
+| R3 | QAS 2 | Session resolver and stored deadline | V3 | Implemented; full verification in #41 |
+| R4 | QAS 2 | Logout and session revocation | V4 | Implemented; full verification in #41 |
+| R5 | QAS 1 | Explicit response-cookie policy | V5 | Implemented; full verification in #41 |
 | R6 | QAS 3 | Notes queries and ownership authorization | V6 | Pending implementation and verification |
 | R7 | QAS 3 | Administrator role authorization | V7 | Pending implementation and verification |
-| R8 | QAS 3 | Anonymous/authenticated CSRF validation | V8 | Pending implementation and verification |
+| R8 | QAS 3 | Anonymous/authenticated CSRF validation | V8 | Login and logout implemented; note mutations pending #39 |
 
 The verification work is tracked in [Issue #41](https://github.com/ybenchouaf/cs456gp1/issues/41), with `tests/mp2/test_security.py` as the acceptance-test location. Focused tests may be added alongside it. Preserve the requirement and verification IDs when splitting tests. Record actual commands, observed results, and evidence before marking a requirement verified or describing it as implemented in the final PDF.
 
