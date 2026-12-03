@@ -67,7 +67,7 @@ This scenario derives R3 and R4.
 | Environment | The application is running under normal operating conditions with two standard users, their respective private notes, and an administrator account. |
 | Artifact | Server-side authentication, session-linked authorization, note queries, administrator endpoint, and CSRF validation component. |
 | Response | The server rejects unauthenticated access, enforces note ownership and administrator privileges, and rejects state-changing requests with missing or invalid CSRF tokens. Authorization decisions rely exclusively on trusted server-side identity and role information. |
-| Response Measure | All unauthenticated protected requests receive HTTP 401. All unauthorized requests targeting another user’s individual note receive HTTP 404. All authenticated standard-user requests targeting administrator operations receive HTTP 403. All otherwise valid state-changing requests with missing or invalid CSRF tokens receive HTTP 403. Zero percent of these rejected requests disclose protected data or perform the requested state change. |
+| Response Measure | All unauthenticated protected requests receive HTTP 401. Requests for another user’s note receive HTTP 404 after passing authentication and any applicable CSRF and input checks. All authenticated standard-user requests targeting administrator operations receive HTTP 403. All otherwise valid state-changing requests with missing or invalid CSRF tokens receive HTTP 403. Zero percent of these rejected requests disclose protected data or perform the requested state change. |
 
 This scenario derives R6, R7, and R8.
 
@@ -87,7 +87,7 @@ Upon successful authentication, the server shall atomically replace the existing
 
 - **QAS:** QAS 1.
 - **Planned enforcement:** `mp2/sessions.py` generates the identifier with `secrets.token_urlsafe(32)` and uses one SQLite transaction for retirement of the previous record and creation of the replacement. Store the identifier's SHA-256 digest for lookup. The raw identifier is delivered only in the session cookie. Rotate the session-bound CSRF token at the same authentication boundary.
-- **Verification V2:** Obtain a pre-login cookie through `GET /api/session`, log in with its CSRF token, and compare the old and new cookies. Replay the previous cookie against a protected endpoint and receive HTTP 401. Inspect the random-generation call and transaction boundaries; observing distinct example values alone does not prove entropy.
+- **Verification V2:** Obtain a pre-login cookie through `GET /api/session`, log in with its CSRF token, and compare the old and new cookies. RVerify that the previous session identifier no longer resolves to a valid server-side session. Replay the previous cookie against a protected endpoint and receive HTTP 401. Inspect the random-generation call and transaction boundaries; observing distinct example values alone does not prove entropy.
 
 ### R3: Absolute Session Expiration
 
