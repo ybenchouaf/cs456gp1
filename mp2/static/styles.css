@@ -1,0 +1,285 @@
+/* ByteForce Private Notes — Application Styles */
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --navy: #0f172a;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --danger: #dc2626;
+    --success: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Application Header */
+
+.app-header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#user-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Main Layout */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 24px;
+    flex: 1;
+}
+
+section {
+    background: var(--surface);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+/* Login Section */
+
+#login-section {
+    max-width: 420px;
+    margin: 48px auto;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Forms */
+
+label {
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Buttons */
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#logout-button {
+    background: transparent;
+    border: 1px solid white;
+}
+
+#logout-button:hover {
+    background: #334155;
+}
+
+#delete-note-button {
+    background: var(--danger);
+}
+
+#delete-note-button:hover {
+    background: #b91c1c;
+}
+
+/* Private Notes Workspace */
+
+.notes-workspace {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+}
+
+.notes-panel,
+.editor-panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+#notes-list li {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+#notes-list button {
+    width: 100%;
+    text-align: left;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+#notes-list button:hover {
+    background: #dbeafe;
+}
+
+#note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Administrator Table */
+
+#users-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+#users-table th,
+#users-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+#users-table th {
+    background: var(--background);
+}
+
+/* Status Messages */
+
+#status-message:not(:empty) {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1e40af;
+    overflow-wrap: anywhere;
+}
+
+#status-message.success {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+#status-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+    .notes-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .app-header {
+        padding: 16px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    section {
+        padding: 16px;
+    }
+}
