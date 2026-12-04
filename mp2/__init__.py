@@ -1,8 +1,8 @@
-"""Mini Project 2 application factory and public foundation endpoints."""
+"""Mini Project 2 application factory."""
 
 from flask import Flask, jsonify
 
-from . import db
+from . import auth, db
 from .config import app_defaults
 
 
@@ -12,6 +12,7 @@ def create_app(test_config=None):
     if test_config is not None:
         app.config.update(test_config)
     app.teardown_appcontext(db.close_db)
+    app.register_blueprint(auth.api)
 
     @app.get("/health")
     def health():
@@ -24,9 +25,8 @@ def create_app(test_config=None):
             "<title>ByteForce Private Notes</title>"
             "<h1>ByteForce Private Notes</h1>"
             "<p>The Mini Project 2 application scaffold is running.</p>"
-            "<p>Authentication, server-side sessions, private notes, and admin "
-            "operations are planned in issues #37&ndash;#40. "
-            "This foundation is not the completed security application.</p>"
+            "<p>The authentication and session API is available. Private notes, "
+            "admin operations, and the browser UI are tracked in issues #39 and #40.</p>"
             "</html>"
         )
 

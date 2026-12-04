@@ -29,7 +29,7 @@ def main(argv=None):
             [str(python), "-m", "pip", "install", "-r", str(ROOT / "requirements.txt")],
             cwd=ROOT, check=True,
         )
-    print("Environment ready. MP2 security features remain planned; see docs/mp2/README.md.", flush=True)
+    print("Environment ready. See docs/mp2/README.md for the available MP2 workflows.", flush=True)
     if args.no_run:
         return 0
     command = [str(python), "-m", "mp2"]
