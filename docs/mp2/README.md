@@ -2,16 +2,13 @@
 
 ## Status
 
-The foundation, security baseline review, and SQLite storage/seed data from
-Issues #35–#37 are merged. This change implements [Issue #38](https://github.com/ybenchouaf/cs456gp1/issues/38):
-login, opaque server-side sessions, CSRF validation, expiration, and logout.
-Protected note/administrator operations (#39) and the browser interface (#40)
-remain **planned**.
+Issues #35–#41 are implemented: SQLite storage and seeded accounts, login,
+opaque server-side sessions, CSRF validation, expiration, logout, private notes
+with ownership checks, the administrator account list, and the browser interface.
 
-Use the [security baseline](security-requirements.md) and [shared interfaces](design.md)
-for the implementation contracts. Full requirement and cross-platform
-verification remains tracked in #41; a health check is not evidence that all
-R1–R8 are implemented or verified.
+Use the [security baseline](security-requirements.md) and [shared interfaces](design.md) 
+for the implementation contracts. Verification results for R1–R8 are recorded in
+[verification.md](verification.md).
 
 **Course:** CS 456, Modern Cybersecurity
 
@@ -23,10 +20,9 @@ R1–R8 are implemented or verified.
 
 ## Overview
 
-Private Notes is a small web application under construction. Authentication and
-server-side sessions are available; the planned protected workflows let standard
-users manage only their own notes and administrators access a separate protected
-account-list operation.
+Private Notes is a small web application in which standard users manage only
+their own notes and administrators can access a separate protected account-list
+operation.
 
 Part 1 builds and specifies the application. Part 2 audits the instructor-assigned
 team's application, rather than presenting an assessment of our own code as the
@@ -35,7 +31,7 @@ required external audit.
 ## Project Parts
 
 - [Architecture, diagram and shared interfaces](design.md).
-- [Draft QAS and eight security requirements](security-requirements.md).
+- [QAS and eight security requirements](security-requirements.md).
 - [Assigned-team audit plan and evidence templates](audit-plan.md).
 - [Deliverables, discussion posts and submission checklist](submission-checklist.md).
 - [Implementation and audit issue map](work-plan.md).
@@ -63,8 +59,7 @@ python3 setup_mp2.py
 
 The script creates a dedicated `.venv-mp2/`, installs the existing root
 `requirements.txt`, initializes/seeds an empty database, and starts MP2 at
-**http://127.0.0.1:8000**. The landing page remains a foundation page until #40
-adds the browser interface. Stop the server with Ctrl+C. Existing virtual
+**http://127.0.0.1:8000**. Open that URL in a browser to use the application. Stop the server with Ctrl+C. Existing virtual
 environments and database contents are preserved.
 
 For setup and an in-process check without starting a server:
@@ -165,9 +160,10 @@ returns 401 without valid authentication and 403 for failed CSRF after
 authentication. Exact response contracts and guard order are in
 [the design](design.md).
 
-Note listing/modification, ownership checks, the administrator operation, and the
-browser workflow are pending #39/#40. API login does not establish that those
-protected operations are implemented.
+After login, `GET/POST /api/notes` and `GET/PATCH/DELETE /api/notes/<id>` operate
+only on the current user's notes; another user's note returns 404.
+`GET /api/admin/users` returns 403 for standard users and the account list for
+the administrator. Mutations require the current `X-CSRF-Token`.
 
 ## Testing
 
@@ -187,10 +183,9 @@ macOS/Linux:
 
 Run the existing full suite with the same interpreter and `-m pytest -q` after
 stopping demonstration processes. The older tests use their own ports and may
-run recovery processes. Checks cover the foundation and implemented storage and
-authentication/session components. Full integration checks for V1–V8 and fresh
-setup on supported operating systems remain tracked in #41; this document does
-not claim those broader checks have passed.
+run recovery processes. Checks cover storage, authentication, sessions, notes,
+administrator access, and each requirement R1–R8. Results and fresh-setup checks
+are recorded in [verification.md](verification.md).
 
 ## Runtime Files
 
@@ -206,9 +201,8 @@ does not encrypt traffic and uses `COOKIE_SECURE = False`. Session cookies carry
 Actual TLS is still required for an HTTPS deployment; a cookie flag does not
 provide encryption. Flask's development server is for the local assignment.
 
-The setup script has Windows and POSIX paths, but actual platform verification
-must be recorded separately. The requirements document explicitly distinguishes
-proposed controls from implemented and verified behavior.
+The setup script has Windows and POSIX paths; actual platform results, including
+any untested platform, are recorded in [verification.md](verification.md).
 
 ## Deliverables
 
