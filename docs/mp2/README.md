@@ -59,8 +59,9 @@ python3 setup_mp2.py
 
 The script creates a dedicated `.venv-mp2/`, installs the existing root
 `requirements.txt`, initializes/seeds an empty database, and starts MP2 at
-**http://127.0.0.1:8000**. Open that URL in a browser to use the application. Stop the server with Ctrl+C. Existing virtual
-environments and database contents are preserved.
+**http://127.0.0.1:8000**. Open that URL in a browser to use the application. 
+Stop the server with Ctrl+C. Existing virtual environments and database contents 
+are preserved.
 
 For setup and an in-process check without starting a server:
 
