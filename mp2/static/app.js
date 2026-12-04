@@ -133,11 +133,15 @@ async function initializeSession() {
         updateInterface();
 
         if (currentUser) {
-            await loadNotes();
+            try {
+                await loadNotes();
+            } catch (error) {
+                await handleRequestError(error);
+                return false;
+            }
         }
 
         return true;
-
     } catch (error) {
         currentUser = null;
         csrfToken = null;
