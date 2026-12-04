@@ -1,7 +1,8 @@
 """Mini Project 2 application factory."""
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from werkzeug.exceptions import RequestEntityTooLarge
+
 
 from . import admin, auth, db, notes
 from .config import app_defaults
@@ -27,15 +28,7 @@ def create_app(test_config=None):
 
     @app.get("/")
     def index():
-        return (
-            "<!doctype html><html lang='en'><meta charset='utf-8'>"
-            "<title>ByteForce Private Notes</title>"
-            "<h1>ByteForce Private Notes</h1>"
-            "<p>The Mini Project 2 application scaffold is running.</p>"
-            "<p>The session, private notes, and administrator APIs are available. "
-            "The browser interface is tracked in issue #40.</p>"
-            "</html>"
-        )
+        return render_template("index.html")
 
     @app.after_request
     def response_headers(response):

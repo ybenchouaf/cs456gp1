@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ByteForce Private Notes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- Application Header -->
+    <header class="app-header">
+        <h1>ByteForce Private Notes</h1>
+
+        <div id="user-controls" hidden>
+            <span id="current-user"></span>
+            <button id="logout-button" type="button">Log Out</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Status Messages -->
+        <div id="status-message" role="status" aria-live="polite"></div>
+
+        <!-- Login Section -->
+        <section id="login-section" hidden>
+            <h2>Log In</h2>
+
+            <form id="login-form">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Log In</button>
+            </form>
+        </section>
+
+        <!-- Private Notes Section -->
+        <section id="notes-section" hidden>
+            <h2>My Private Notes</h2>
+
+            <div class="notes-workspace">
+
+                <!-- Notes List -->
+                <div class="notes-panel">
+                    <h3>My Notes</h3>
+
+                    <button id="new-note-button" type="button">
+                        New Note
+                    </button>
+
+                    <ul id="notes-list"></ul>
+                </div>
+
+                <!-- Note Editor -->
+                <div class="editor-panel">
+                    <h3 id="editor-heading">Create Note</h3>
+
+                    <form id="note-form">
+                        <label for="note-title">Title</label>
+                        <input
+                            type="text"
+                            id="note-title"
+                            maxlength="120"
+                            required
+                        >
+
+                        <label for="note-body">Content</label>
+                        <textarea
+                            id="note-body"
+                            rows="10"
+                            maxlength="4000"
+                        ></textarea>
+
+                        <div class="form-actions">
+                            <button type="submit">Save Note</button>
+
+                            <button
+                                id="delete-note-button"
+                                type="button"
+                                hidden
+                            >
+                                Delete Note
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Administrator Section -->
+        <section id="admin-section" hidden>
+            <h2>Administration</h2>
+
+            <button id="load-users-button" type="button">
+                View Registered Users
+            </button>
+
+            <table id="users-table" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">User ID</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">Role</th>
+                    </tr>
+                </thead>
+
+                <tbody id="users-list"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ByteForce | CS456 Modern Cybersecurity | Mini Project 2</p>
+    </footer>
+
+</body>
+</html>
