@@ -1,8 +1,9 @@
 """Mini Project 2 application factory."""
 
 from flask import Flask, jsonify
+from werkzeug.exceptions import RequestEntityTooLarge
 
-from . import auth, db
+from . import admin, auth, db, notes
 from .config import app_defaults
 
 
@@ -13,6 +14,12 @@ def create_app(test_config=None):
         app.config.update(test_config)
     app.teardown_appcontext(db.close_db)
     app.register_blueprint(auth.api)
+    app.register_blueprint(notes.api)
+    app.register_blueprint(admin.api)
+
+    @app.errorhandler(RequestEntityTooLarge)
+    def request_too_large(_error):
+        return jsonify(error="Request body too large"), 413
 
     @app.get("/health")
     def health():
@@ -25,8 +32,8 @@ def create_app(test_config=None):
             "<title>ByteForce Private Notes</title>"
             "<h1>ByteForce Private Notes</h1>"
             "<p>The Mini Project 2 application scaffold is running.</p>"
-            "<p>The authentication and session API is available. Private notes, "
-            "admin operations, and the browser UI are tracked in issues #39 and #40.</p>"
+            "<p>The session, private notes, and administrator APIs are available. "
+            "The browser interface is tracked in issue #40.</p>"
             "</html>"
         )
 

@@ -1,7 +1,6 @@
 """Session bootstrap, credential verification, and logout API."""
 
 from flask import Blueprint, jsonify, make_response, request
-from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.security import check_password_hash
 
 from . import sessions
@@ -9,11 +8,6 @@ from .db import get_db
 
 
 api = Blueprint("mp2_auth", __name__, url_prefix="/api")
-
-
-@api.errorhandler(RequestEntityTooLarge)
-def request_too_large(_error):
-    return jsonify(error="Request body too large"), 413
 
 
 def _session_response(session):
