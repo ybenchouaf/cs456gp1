@@ -209,8 +209,8 @@ any untested platform, are recorded in [verification.md](verification.md).
 
 Part 1 requires runnable source, documented portable setup/seeded accounts, and a
 specifications PDF containing the team name, full names, 2+ complete QAS tables,
-4–8 requirements with enforcement mapping, and the public repository link. The
-final file will be `docs/mp2/specifications.pdf` under Issue #42.
+4–8 requirements with enforcement mapping, and the public repository link. See the
+[Part 1 specifications PDF](../../mp2/specifications.pdf).
 
 Part 2 requires at least four target-requirement verifications, at least three
 detailed attack cases, at least two recommendations, and public reproduction
