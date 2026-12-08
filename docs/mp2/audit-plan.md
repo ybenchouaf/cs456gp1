@@ -2,23 +2,19 @@
 
 ## Status
 
-The instructor-assigned target, test execution, evidence, and verdicts are pending. This document is a plan and template, not a completed assessment or a list of observed vulnerabilities.
+The instructor assigned **teamdev's Datebook**. The
+[target and setup handoff](../../audits/mp2/target.md) records the pinned revision
+and the setup evidence from #43. Security verification and verdicts remain pending.
 
 ## Target Record
-
-Complete this record after the instructor assigns the defending team.
 
 | Field | Value |
 |---|---|
 | Auditing team | ByteForce |
 | Auditors | Youssef Benchouaf, Mark Robinson, Jane Rassadina, Nadya Radaeva |
-| Defending team | Pending instructor assignment |
-| Target repository | Pending assignment |
-| Exact tested commit | Pending checkout; record the full SHA |
-| Specifications document/version | Pending target review |
-| Operating system and runtime | Pending execution |
-| Setup commands, prerequisites, local URL/port | Pending target review |
-| Test accounts and assessment dates | Pending execution |
+| Defending team | teamdev (Datebook) |
+| Target repository, pinned commit, specification, and setup | [Target record](../../audits/mp2/target.md) |
+| Observed runtime and initial setup date | [Linux setup record](../../audits/mp2/evidence/setup-linux.md) |
 | Public reproduction repository | https://github.com/ybenchouaf/cs456gp1 |
 
 If the target changes during assessment, identify the revision used by each test.
