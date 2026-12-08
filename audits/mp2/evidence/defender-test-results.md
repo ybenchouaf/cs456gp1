@@ -110,7 +110,7 @@ through independent verification.
 ## Related Evidence
 
 - [Target record](../target.md)
-- [Independent test implementation](../tests/test_requirements.py)
+- [Independent test implementation](../tests/verify_requirements.py)
 - [Independent test results](independent-test-results.txt)
 - [Requirement verification](requirement-verification.md)
 - [Compliance matrix](../compliance-matrix.md)

@@ -37,7 +37,7 @@ using the following environment variables:
 
 From the ByteForce repository root, execute:
 
-    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/test_requirements.py R1PasswordStorage
+    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/verify_requirements.py R1PasswordStorage
 
 ### Expected and Observed Results
 
@@ -83,7 +83,7 @@ across every possible application storage location.
 
 ### Evidence
 
-- [Independent test script](../tests/test_requirements.py)
+- [Independent test script](../tests/verify_requirements.py)
 - [Defender test baseline](defender-test-results.md)
 - [Target record](../target.md)
 
@@ -112,7 +112,7 @@ existing and nonexistent usernames.
 
 From the ByteForce repository root, execute:
 
-    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/test_requirements.py R2LoginThrottling
+    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/verify_requirements.py R2LoginThrottling
 
 ### Expected and Observed Results
 
@@ -188,7 +188,7 @@ has not yet been independently verified.
 
 ### Evidence
 
-- [Independent test script](../tests/test_requirements.py)
+- [Independent test script](../tests/verify_requirements.py)
 - [Defender test baseline](defender-test-results.md)
 - [Target record](../target.md)
 
@@ -218,7 +218,7 @@ and examination of HTTP response bodies and redirect URLs.
 
 From the ByteForce repository root, execute:
 
-    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/test_requirements.py R3SessionTokenSecurity
+    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/verify_requirements.py R3SessionTokenSecurity
 
 ### Expected and Observed Results
 
@@ -281,7 +281,7 @@ in the published test evidence.
 
 ### Evidence
 
-- [Independent test script](../tests/test_requirements.py)
+- [Independent test script](../tests/verify_requirements.py)
 - [Defender test baseline](defender-test-results.md)
 - [Target record](../target.md)
 
@@ -309,7 +309,7 @@ and timeout configuration inspection.
 
 From the ByteForce repository root, execute:
 
-    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/test_requirements.py R4SessionTermination
+    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/verify_requirements.py R4SessionTermination
 
 ### Expected and Observed Results
 
@@ -361,7 +361,7 @@ server-side session records.
 
 ### Evidence
 
-- [Independent test script](../tests/test_requirements.py)
+- [Independent test script](../tests/verify_requirements.py)
 - [Defender test baseline](defender-test-results.md)
 - [Target record](../target.md)
 
@@ -388,7 +388,7 @@ and unsuccessful authentication handling.
 
 From the ByteForce repository root, execute:
 
-    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/test_requirements.py R5SessionRotation
+    ../cs456-calendar-webapp/.venv/bin/python audits/mp2/tests/verify_requirements.py R5SessionRotation
 
 ### Expected and Observed Results
 
@@ -434,6 +434,6 @@ published evidence.
 
 ### Evidence
 
-- [Independent test script](../tests/test_requirements.py)
+- [Independent test script](../tests/verify_requirements.py)
 - [Defender test baseline](defender-test-results.md)
 - [Target record](../target.md)

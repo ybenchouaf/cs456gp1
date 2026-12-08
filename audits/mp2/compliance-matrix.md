@@ -61,4 +61,4 @@ R6–R8 were not independently tested in this assessment.
 - [Detailed verification and implementation references](evidence/requirement-verification.md)
 - [Independent execution results](evidence/independent-test-results.txt)
 - [Defender baseline results](evidence/defender-test-results.md)
-- [Reproducible test script](tests/test_requirements.py)
+- [Reproducible test script](tests/verify_requirements.py)
