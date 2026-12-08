@@ -1,0 +1,29 @@
+test_R1_T01_scrypt_hash_structure (__main__.R1PasswordStorage.test_R1_T01_scrypt_hash_structure) ... ok
+test_R1_T02_unique_password_salts (__main__.R1PasswordStorage.test_R1_T02_unique_password_salts) ... ok
+test_R1_T03_password_verification (__main__.R1PasswordStorage.test_R1_T03_password_verification) ... ok
+test_R1_T04_database_schema (__main__.R1PasswordStorage.test_R1_T04_database_schema) ... ok
+test_R2_T01_lockout_threshold (__main__.R2LoginThrottling.test_R2_T01_lockout_threshold) ... ok
+test_R2_T02_lockout_duration (__main__.R2LoginThrottling.test_R2_T02_lockout_duration) ... ok
+test_R2_T03_lockout_expiration (__main__.R2LoginThrottling.test_R2_T03_lockout_expiration) ... ok
+test_R2_T04_nonexistent_username (__main__.R2LoginThrottling.test_R2_T04_nonexistent_username) ... ok
+test_R2_T05_error_message_consistency (__main__.R2LoginThrottling.test_R2_T05_error_message_consistency) ... ok
+test_R2_T06_counting_window_reset (__main__.R2LoginThrottling.test_R2_T06_counting_window_reset) ... ok
+test_R3_T01_session_token_size (__main__.R3SessionTokenSecurity.test_R3_T01_session_token_size) ... ok
+test_R3_T02_session_token_uniqueness (__main__.R3SessionTokenSecurity.test_R3_T02_session_token_uniqueness) ... ok
+test_R3_T03_cookie_security_flags (__main__.R3SessionTokenSecurity.test_R3_T03_cookie_security_flags) ... ok
+test_R3_T04_server_side_session_hash (__main__.R3SessionTokenSecurity.test_R3_T04_server_side_session_hash) ... ok
+test_R3_T05_session_token_exposure (__main__.R3SessionTokenSecurity.test_R3_T05_session_token_exposure) ... ok
+test_R4_T01_logout_invalidation (__main__.R4SessionTermination.test_R4_T01_logout_invalidation) ... ok
+test_R4_T02_inactivity_timeout (__main__.R4SessionTermination.test_R4_T02_inactivity_timeout) ... ok
+test_R4_T03_activity_refresh (__main__.R4SessionTermination.test_R4_T03_activity_refresh) ... ok
+test_R4_T04_absolute_timeout (__main__.R4SessionTermination.test_R4_T04_absolute_timeout) ... ok
+test_R4_T05_timeout_configuration (__main__.R4SessionTermination.test_R4_T05_timeout_configuration) ... ok
+test_R5_T01_session_id_rotation (__main__.R5SessionRotation.test_R5_T01_session_id_rotation) ... ok
+test_R5_T02_pre_login_session_invalidation (__main__.R5SessionRotation.test_R5_T02_pre_login_session_invalidation) ... ok
+test_R5_T03_new_session_ownership (__main__.R5SessionRotation.test_R5_T03_new_session_ownership) ... ok
+test_R5_T04_failed_authentication (__main__.R5SessionRotation.test_R5_T04_failed_authentication) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 4.777s
+
+OK
