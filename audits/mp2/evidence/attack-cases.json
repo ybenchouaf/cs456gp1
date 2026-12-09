@@ -1,0 +1,35 @@
+{
+  "target_commit": "4ba40958dc5db9776700234f611ba0e73f3db9dc",
+  "cases": {
+    "AB-01_fixation": {
+      "login_status": 302,
+      "id_rotated": true,
+      "old_cookie_calendar_status": 302,
+      "old_cookie_location": "/login",
+      "new_cookie_calendar_status": 200
+    },
+    "AB-02_logout_replay": {
+      "logout_status": 302,
+      "replayed_cookie_calendar_status": 302,
+      "replayed_cookie_location": "/login",
+      "server_row_count": 0
+    },
+    "AB-03_access_control": {
+      "victim_event_id": 4,
+      "victim_owner": "user2",
+      "attacker": "user1",
+      "read_status": 404,
+      "update_status": 404,
+      "delete_status": 404,
+      "admin_publish_status": 403,
+      "victim_title_unchanged": true,
+      "public_event_count": 0
+    },
+    "AB-04_csrf": {
+      "missing_status": 400,
+      "invalid_status": 400,
+      "foreign_session_status": 400,
+      "created_event_count": 0
+    }
+  }
+}
