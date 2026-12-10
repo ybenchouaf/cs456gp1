@@ -2,8 +2,8 @@
 
 Issues #43–#46 cover **teamdev's Datebook** application. See the
 [pinned target, setup instructions, and requirement inventory](target.md) and
-the [Linux setup record](evidence/setup-linux.md). Audit results will be recorded
-as the separate verification and assessment work is completed.
+the [Linux setup record](evidence/setup-linux.md). The final report is 
+[datebook-audit-report.pdf](datebook-audit-report.pdf).
 
 Follow [the audit plan](../../docs/mp2/audit-plan.md). Commit reusable scripts,
 test payloads, and sanitized evidence here. Include the exact target commit,
