@@ -1,6 +1,6 @@
 # MP2 Part 2: Datebook target and setup
 
-This is ByteForce's setup handoff for [issue #43](https://github.com/ybenchouaf/cs456gp1/issues/43). The course assigned us **teamdev**. **Datebook** is the application name.
+This is ByteForce's setup handoff for [issue #43](https://github.com/ybenchouaf/cs456gp1/issues/43). This record describes the completed **TeamDev Datebook** audit. The assigned **G48 Secure Notes** audit is tracked [separately](g48/README.md).
 
 | Field | Recorded value |
 |---|---|
