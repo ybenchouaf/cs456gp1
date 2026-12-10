@@ -38,7 +38,7 @@ These rows summarize the submitted PDF. They identify review surfaces; they are 
 | ID | G48 requirement | Source surface |
 | --- | --- | --- |
 | SR1 | Only a valid username and password result in an authenticated session. | [`login`](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L175-L202) |
-| SR2 | Generate a 256-bit random session identifier; store its hash server-side. | [`hash_session_id` and `create_session`](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L36-L57) |
+| SR2 | Generate a 256-bit random session identifier; store its hash server-side. | [`hash_token` and `create_session`](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L36-L57) |
 | SR3 | On successful login, remove the session record for the identifier presented by the browser and issue a new one. | [`create_session`](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L40-L57) |
 | SR4 | Use local HTTPS and set `Secure`, `HttpOnly`, and `SameSite=Strict`. | [Cookie settings](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L185-L200), [HTTPS startup](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L368-L370) |
 | SR5 | Expire idle sessions after 15 minutes and redirect unauthenticated requests away from protected routes. | [`get_current_session`](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L61-L87), [notes guard](https://github.com/CS-456-Project-Team/MP2.1/blob/5b9c909062e971a56ef2a7a1ebd961705d18ec1b/app.py#L251-L259) |
