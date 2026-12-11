@@ -2,9 +2,7 @@
 
 ## Status
 
-The instructor assigned **teamdev's Datebook**. The
-[target and setup handoff](../../audits/mp2/target.md) records the pinned revision
-and the setup evidence from #43. Security verification and verdicts remain pending.
+G48's Secure Notes is the assigned target. See the [G48 audit index](../../audits/mp2/g48/README.md) for the pinned target, setup, and review stages. The TeamDev Datebook audit was completed separately and its [report and evidence](../../audits/mp2/README.md) remain available.
 
 ## Target Record
 
@@ -12,9 +10,9 @@ and the setup evidence from #43. Security verification and verdicts remain pendi
 |---|---|
 | Auditing team | ByteForce |
 | Auditors | Youssef Benchouaf, Mark Robinson, Jane Rassadina, Nadya Radaeva |
-| Defending team | teamdev (Datebook) |
-| Target repository, pinned commit, specification, and setup | [Target record](../../audits/mp2/target.md) |
-| Observed runtime and initial setup date | [Linux setup record](../../audits/mp2/evidence/setup-linux.md) |
+| Defending team | G48 (Secure Notes) |
+| Target repository, pinned commit, specification, and setup | [Target record](../../audits/mp2/g48/target.md) |
+| Observed runtime and initial setup date | [Linux setup record](../../audits/mp2/g48/evidence/setup-linux.md) |
 | Public reproduction repository | https://github.com/ybenchouaf/cs456gp1 |
 
 If the target changes during assessment, identify the revision used by each test.

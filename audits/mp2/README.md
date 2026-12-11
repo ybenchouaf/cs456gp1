@@ -1,9 +1,7 @@
 # Mini Project 2 Audit Reproduction
 
-Issues #43–#46 cover **teamdev's Datebook** application. See the
-[pinned target, setup instructions, and requirement inventory](target.md) and
-the [Linux setup record](evidence/setup-linux.md). The final report is 
-[datebook-audit-report.pdf](datebook-audit-report.pdf).
+- **G48 Secure Notes (assigned target):** [G48 audit index](g48/README.md), issues #59–#62.
+- **TeamDev Datebook (completed separately):** [target and setup](target.md), [Linux setup record](evidence/setup-linux.md), and [final report](datebook-audit-report.pdf), issues #43–#46.
 
 Follow [the audit plan](../../docs/mp2/audit-plan.md). Commit reusable scripts,
 test payloads, and sanitized evidence here. Include the exact target commit,
